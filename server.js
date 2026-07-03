@@ -5,6 +5,10 @@ const connectDB = require('./config/db');
 const notFound = require('./middlewares/notFound');
 const errorHandler = require('./middlewares/errorHandler');
 const templateRoutes = require('./routes/templateRoutes');
+const userRoutes = require('./routes/userRoutes');
+const connectionRoutes = require('./routes/connectionRoutes');
+const rateRoutes = require('./routes/rateRoutes');
+
 const app = express();
 
 app.use(express.json());
@@ -15,6 +19,11 @@ connectDB();
 app.get('/', (req, res) => {
   res.send('API is running...');
 });
+
+app.use('/api/rates',rateRoutes);
+app.use('/api/users',userRoutes);
+app.use('/api/users',connectionRoutes);
+
 app.use('/api/templates', templateRoutes);
 app.use(notFound);
 app.use(errorHandler);
